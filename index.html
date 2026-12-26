@@ -283,7 +283,7 @@
       <p class="subtitle">How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.</p>
 
       <div class="byline">
-        <span>By <strong>Bulat Sennikov</strong>, Founder &amp; Product Architect at RESALT Studio</span>
+        <span>By <strong>Bulat Sennikov</strong> — Entrepreneur · Software Architect · Founder of RESALT Studio</span>
         <span>December 26, 2026 · 7 min read</span>
       </div>
 
@@ -309,7 +309,7 @@
 
       <h2>Why build another messenger?</h2>
 
-      <p>While operating our ERP across distributed teams and different countries, we ran into a recurring communication problem. Consumer messengers were convenient, yet voice calls were frequently throttled or blocked on certain regional networks, client leads leaked into employees' personal chat accounts, and sensitive operational discussions lived permanently on third-party cloud servers.</p>
+      <p>While operating our ERP across distributed teams and different countries, we ran into a recurring communication problem. Consumer messengers were convenient, yet voice calls often struggled across unstable network environments, client leads leaked into employees' personal chat accounts, and sensitive operational discussions lived permanently on third-party cloud servers.</p>
 
       <p>What began as an internal engineering experiment quickly raised a broader question: <em>Why should a communications provider hold a permanent centralized archive of its users' private conversations — or stream private voice notes to external cloud AI servers just to transcribe them?</em></p>
 
@@ -317,24 +317,24 @@
 
       <h2>Rethinking messaging infrastructure</h2>
 
-      <p>Our earliest prototypes explored operating almost entirely without central servers. Real-world mobile usage quickly exposed the limits of pure peer-to-peer designs: phones sleep, NATs drop UDP bindings, users switch carriers mid-call, and group members come online hours apart.</p>
+      <p>Our earliest prototypes explored operating almost entirely without central servers. Real-world mobile usage quickly exposed the limits of pure peer-to-peer designs: phones sleep, NATs drop connections, users switch carriers mid-call, and group members come online hours apart.</p>
 
       <p>Those constraints led us to a pragmatic hybrid architecture. Stateless blind relays handle real-time routing and short-lived encrypted offline queuing (with ciphertexts expiring automatically once acknowledged or after 72 hours), while decryption keys and conversation history live encrypted on the user's device. Where direct paths exist, devices can also establish peer-to-peer connections and exchange encrypted store-and-forward bundles without relying on a single server point of failure.</p>
 
       <h2>What RESALT offers today</h2>
 
       <figure>
-        <img src="https://studio.resalt.org/articles/img/resalt-messenger-screens.png" alt="RESALT on iOS: isolated NaCl chats, 100% offline on-device Whisper voice transcription in RAM, and Dual-PIN Panic Wipe" width="1920" height="1180" loading="lazy">
-        <figcaption>RESALT on iOS: isolated NaCl chats, 100% offline on-device Whisper voice transcription in RAM, and Dual-PIN Panic Wipe.</figcaption>
+        <img src="https://studio.resalt.org/articles/img/resalt-messenger-screens.png" alt="RESALT on iOS: end-to-end encrypted chats, private on-device voice transcription, and Dual-PIN local wipe" width="1920" height="1180" loading="lazy">
+        <figcaption>RESALT on iOS: end-to-end encrypted chats, private on-device voice transcription, and Dual-PIN local wipe.</figcaption>
       </figure>
 
       <p>RESALT is available on iOS via the <a href="https://apps.apple.com/app/id6779286438">Apple App Store</a> and <a href="https://testflight.apple.com/join/tUGA3vHZ">public TestFlight</a>, currently supporting:</p>
 
       <ul>
-        <li><strong>Zero-PII onboarding:</strong> Registration without a phone number, email address, or contact-book upload.</li>
-        <li><strong>Authenticated NaCl encryption &amp; hardware key protection:</strong> End-to-end encrypted direct chats, groups, and channels (<code>Curve25519</code>, <code>XSalsa20-Poly1305</code>, and per-conversation <code>Ed25519</code> signing identities), with local SQLite storage encrypted by a random 256-bit key wrapped via <code>Argon2id</code> and iOS Secure Enclave hardware signatures.</li>
-        <li><strong>Firewall-resilient HD voice &amp; video calls:</strong> Native iOS CallKit and PushKit calling backed by a multi-stage transport cascade — falling back from direct P2P UDP to port-443 TLS and WebSocket (<code>TURN-over-WSS</code>) tunneling on VoIP-restricted networks.</li>
-        <li><strong>100% offline on-device AI:</strong> Built-in quantized <code>Whisper</code> speech-to-text executes directly in device RAM on Metal GPU — transcribing voice notes and mutual-consent call recordings without writing temporary audio files to disk or sending voice data to external AI clouds.</li>
+        <li><strong>Private onboarding:</strong> Registration without a phone number, email address, or contact-book upload.</li>
+        <li><strong>End-to-end encryption &amp; local storage protection:</strong> End-to-end encrypted direct chats, groups, and channels with isolated per-conversation signing identities and encrypted local storage protected by hardware-backed key derivation.</li>
+        <li><strong>Resilient HD voice &amp; video calls:</strong> Native iOS voice and video calling with adaptive transport selection designed to maintain connectivity across challenging and unstable network environments.</li>
+        <li><strong>Private on-device AI:</strong> Built-in offline speech recognition powered by Whisper, enabling transcription of voice messages and mutually consented call recordings directly on the user's device without relying on external AI cloud services.</li>
         <li><strong>Duress &amp; local data control:</strong> Dual-PIN entry (standard unlock PIN plus a secondary Panic PIN for instant local cryptographic wipe) and optional public usernames.</li>
         <li><strong>Enterprise &amp; Self-Hosted On-Premise editions:</strong> Isolated organizational contours (<a href="https://resalt.org/enterprise">RESALT Enterprise</a>) and full self-hosted deployments (<a href="https://resalt.org/sovereign">RESALT Sovereign</a>).</li>
       </ul>
@@ -343,7 +343,7 @@
 
       <p>One of the clearest lessons from building a native messenger from scratch is how much systems work hides behind interactions users take for granted.</p>
 
-      <p>Opening a media gallery inside a chat with thousands of encrypted photos requires incremental decryption, memory-bounded caching, smooth scrolling, and zero plaintext leaks on disk. Reconnecting a CallKit voice call across a Wi-Fi-to-LTE transition, waking a killed background process via VoIP push without corrupting encrypted SQLite WAL state, or keeping group key rotation consistent when members join and leave offline — most of our engineering time went into making these edge cases predictable.</p>
+      <p>Opening a media gallery inside a chat with thousands of encrypted photos requires incremental decryption, memory-bounded caching, smooth scrolling, and careful local storage handling. Reconnecting a voice call across a Wi-Fi-to-LTE transition, waking a backgrounded application reliably for incoming calls, or keeping group encryption consistent when members join and leave offline — most of our engineering time went into making these edge cases predictable.</p>
 
       <h2>AI-assisted engineering &amp; dogfooding</h2>
 
@@ -373,7 +373,7 @@
       <ul>
         <li>Software engineers and distributed-systems architects</li>
         <li>Privacy and security researchers</li>
-        <li>Founders and operators running international or VoIP-restricted teams</li>
+        <li>Founders and operators running distributed international teams</li>
       </ul>
 
       <h3>Explore RESALT</h3>
@@ -395,14 +395,16 @@
 
       <div class="author-card">
         <strong>Bulat Sennikov</strong><br>
-        Founder &amp; Product Architect, RESALT Studio<br>
+        Entrepreneur · Software Architect · Founder of RESALT Studio<br>
         RESALT: <strong><code>@sennikovb</code></strong> · Email: <code>founder@resalt.org</code><br>
         <a href="https://studio.resalt.org">RESALT Studio</a> · <a href="https://erp.resalt.org">BUANA ERP</a> · <a href="https://resalt.org">RESALT Messenger</a>
         <div class="syndication">
           Also published by Bulat Sennikov on
+          <a href="https://medium.com/@bulatsennikov/from-business-automation-to-building-a-privacy-first-messenger-5240b80d68af" rel="me">Medium</a>,
           <a href="https://sennikovb.substack.com/p/from-business-automation-to-building" rel="me">Substack</a>,
-          <a href="https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2" rel="me">DEV Community</a>, and
-          <a href="https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger" rel="me">Hashnode</a>.
+          <a href="https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2" rel="me">DEV Community</a>,
+          <a href="https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger" rel="me">Hashnode</a>, and
+          <a href="https://sennikovb.bearblog.dev/from-business-automation-to-building-a-privacy-first-messenger/" rel="me">Bear Blog</a>.
         </div>
       </div>
     </article>
