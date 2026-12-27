@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Growing Companies Outgrow Spreadsheets — and Break Off-the-Shelf ERPs — Bulat Sennikov | RESALT Studio</title>
+  <meta name="author" content="Bulat Sennikov">
+  <meta name="description" content="What years of building operational accounting systems taught Bulat Sennikov about keeping the core small, explicit state machines, unit-level traceability, and continuous operational-financial reconciliation.">
+  <link rel="canonical" href="https://studio.resalt.org/articles/why-growing-companies-outgrow-spreadsheets-and-break-off-the-shelf-erps.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=r4">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=r4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r4">
+  <link rel="alternate" type="text/plain" href="https://studio.resalt.org/llms.txt" title="LLM Context">
+
+  <!-- OpenGraph / Article Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why Growing Companies Outgrow Spreadsheets — and Break Off-the-Shelf ERPs — Bulat Sennikov">
+  <meta property="og:description" content="What years of building operational accounting systems taught me about keeping the core small, tracing every unit to financial settlement, and refusing workarounds at the foundation.">
+  <meta property="og:url" content="https://studio.resalt.org/articles/why-growing-companies-outgrow-spreadsheets-and-break-off-the-shelf-erps.html">
+  <meta property="og:site_name" content="RESALT Studio">
+  <meta property="og:image" content="https://studio.resalt.org/articles/img/erp-architecture-cover.png">
+  <meta property="article:author" content="Bulat Sennikov">
+  <meta property="article:published_time" content="2026-12-27T14:00:00Z">
+  <meta property="article:section" content="ERP & Systems Architecture">
+  <meta property="article:tag" content="ERP">
+  <meta property="article:tag" content="Software Architecture">
+  <meta property="article:tag" content="Operations">
+  <meta property="article:tag" content="State Machines">
+  <meta property="article:tag" content="AI Engineering">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Growing Companies Outgrow Spreadsheets — and Break Off-the-Shelf ERPs — Bulat Sennikov">
+  <meta name="twitter:description" content="Keeping the accounting core small, tracing every unit to financial settlement, and refusing workarounds at the foundation.">
+  <meta name="twitter:image" content="https://studio.resalt.org/articles/img/erp-architecture-cover.png">
+
+  <!-- Schema.org Structured Data (TechArticle + Person + Organization) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://studio.resalt.org/#organization","name":"RESALT Studio","url":"https://studio.resalt.org","email":"info@resalt.org","founder":{"@id":"https://studio.resalt.org/#bulat-sennikov"},"sameAs":["https://resalt.org","https://studio.resalt.org","https://erp.resalt.org","https://clutch.co/profile/resalt-studio","https://apps.apple.com/app/id6779286438"]},{"@type":"Person","@id":"https://studio.resalt.org/#bulat-sennikov","name":"Bulat Sennikov","alternateName":["sennikovb","@sennikovb","bulatsennikov"],"jobTitle":"Entrepreneur · Software Architect · Founder of RESALT Studio","url":"https://studio.resalt.org/","email":"founder@resalt.org","worksFor":{"@id":"https://studio.resalt.org/#organization"},"sameAs":["https://medium.com/@bulatsennikov","https://sennikovb.substack.com","https://substack.com/@sennikovb","https://dev.to/sennikovb","https://hackernoon.com/u/sennikovb","https://hashnode.com/@sennikovb","https://sennikovb.hashnode.dev","https://sennikovb.bearblog.dev","https://github.com/sennikovb-star","https://sennikovb-star.github.io","https://peerlist.io/sennikovb","https://www.indiehackers.com/sennikovb","https://news.ycombinator.com/user?id=sennikovb"],"knowsAbout":["Enterprise Resource Planning (ERP) Systems Architecture","Operational & Multi-Currency Financial Reconciliation","State Machine Domain Modeling","End-to-End Encrypted Enterprise Communications"]},{"@type":"TechArticle","@id":"https://studio.resalt.org/articles/why-growing-companies-outgrow-spreadsheets-and-break-off-the-shelf-erps.html#article","mainEntityOfPage":"https://studio.resalt.org/articles/why-growing-companies-outgrow-spreadsheets-and-break-off-the-shelf-erps.html","headline":"Why Growing Companies Outgrow Spreadsheets — and Break Off-the-Shelf ERPs","alternativeHeadline":"What years of building operational accounting systems taught me about keeping the core small, tracing every unit to financial settlement, and refusing workarounds at the foundation.","author":{"@id":"https://studio.resalt.org/#bulat-sennikov"},"publisher":{"@id":"https://studio.resalt.org/#organization"},"datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en","image":["https://studio.resalt.org/articles/img/erp-architecture-cover.png"]}]}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080a0c;
+      --surface: #0f1317;
+      --border: #1d242c;
+      --text: #e8edf2;
+      --muted: #9aa5b1;
+      --accent: #00e676;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 10, 12, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: #fff; }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-weight: 400;
+    }
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .byline strong { color: #fff; }
+    figure {
+      margin: 36px 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+    h2 {
+      font-size: 26px;
+      line-height: 1.3;
+      margin: 48px 0 16px;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin: 36px 0 14px;
+      color: #fff;
+    }
+    p { margin: 0 0 20px; }
+    ul {
+      margin: 0 0 24px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 12px; }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.88em;
+      color: #d3fbe4;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 44px 0;
+    }
+    .author-card {
+      margin-top: 36px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+    }
+    .syndication {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115408735', 'ym');
+    ym(115408735, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115408735" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://studio.resalt.org/" class="brand">RE<span>SALT</span> STUDIO</a>
+      <nav class="nav-links">
+        <a href="https://studio.resalt.org/projects.html">Portfolio</a>
+        <a href="https://erp.resalt.org/">BUANA ERP</a>
+        <a href="https://resalt.org/">RESALT Messenger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="eyebrow">Founder Essay · ERP &amp; Operational Systems</div>
+      <h1>Why Growing Companies Outgrow Spreadsheets — and Break Off-the-Shelf ERPs</h1>
+      <p class="subtitle">What years of building operational accounting systems taught me about keeping the core small, tracing every unit to financial settlement, and refusing workarounds at the foundation.</p>
+
+      <div class="byline">
+        <span>By <strong>Bulat Sennikov</strong> — Entrepreneur · Software Architect · Founder of RESALT Studio</span>
+        <span>December 27, 2026 · 6 min read</span>
+      </div>
+
+      <figure>
+        <img src="/articles/img/erp-architecture-cover.png" alt="Operational ERP Architecture — Coherent Core, Explicit State Machines, Unit Lifecycle, and Continuous Financial Reconciliation" width="1600" height="900">
+        <figcaption>Core architectural loop behind durable operational ERP systems.</figcaption>
+      </figure>
+
+      <p>Most growing operational businesses hit the exact same wall twice.</p>
+
+      <p>The first wall is <strong>spreadsheets</strong>. Early on, a handful of shared sheets and group chats feel fast and flexible. Anyone can add a column, adjust a number, or leave a comment. Then volume grows. Inventory starts moving across multiple locations, suppliers bill in one currency while customers pay in another, freight and customs have to be allocated into unit cost, and five people edit the same operational reality at once. Within months, finance and operations stop agreeing on basic numbers. Nobody knows which sheet holds the truth.</p>
+
+      <p>So the company buys an <strong>off-the-shelf ERP</strong> — and hits the second wall.</p>
+
+      <p>Rigid packaged systems are built around an idealized average company. The moment your real workflow diverges — partial shipments, multi-stage fulfillment, split multi-currency settlements, or unit-level cost adjustments after goods have already moved — teams start inventing workarounds. Someone books dummy adjustment entries to force stock to match. Someone else keeps a &ldquo;real&rdquo; shadow spreadsheet outside the ERP anyway. You end up paying for an expensive system while still running your actual operations in the margins.</p>
+
+      <p>Over the past several years of designing and running custom operational ERP systems — and guiding AI-assisted engineering teams through complex domain changes — a few architectural principles proved far more durable than any specific framework.</p>
+
+      <h2>1. Start With a Small, Coherent Core — and Layer From Simple to Complex</h2>
+
+      <p>The most expensive mistake in business software is trying to model every future exception on day one, or worse, patching exceptions directly into the core tables whenever a new request comes in.</p>
+
+      <p>An operational ERP lives or dies by the integrity of its core: <strong>how an item enters the business, how it changes state, how cost attaches to it, and how it settles financially</strong>.</p>
+
+      <p>When that core is small and logically coherent, the system can grow naturally from simple to complex. New operational layers — supplier claims, multi-leg logistics, commissions, automated alerts, management dashboards — attach around the backbone without forcing you to constantly rewrite the underlying accounting logic.</p>
+
+      <p>Conversely, if you tolerate a shortcut at the foundation just to ship a feature faster on Friday, every report, reconciliation job, and permission check built over the next two years inherits that distortion. Cleaning up a workaround in the UI takes an afternoon; cleaning up a workaround in the accounting core takes months.</p>
+
+      <h2>2. Know the Business Process Before Touching the Schema</h2>
+
+      <p>In tightly coupled operational software, most severe bugs are not syntax errors — they are <strong>misunderstood business transitions</strong>.</p>
+
+      <p>Before changing any database table or workflow rule, you have to map the dependent nodes of the real-world process:</p>
+
+      <ul>
+        <li>What physical event just happened on the warehouse floor, in production, or at checkout?</li>
+        <li>Which downstream balances, reservations, or cost calculations depend on that event?</li>
+        <li>What happens if that operation is reversed, partially fulfilled, or settled three weeks later at a different exchange rate?</li>
+      </ul>
+
+      <p>This becomes even more critical as teams adopt AI coding tools. AI can generate migrations and service layers faster than humans can comfortably review them, and it will happily cut corners — duplicating state into a convenient side table or bypassing a validation rule — if doing so makes a local prompt pass.</p>
+
+      <p>No instruction file replaces knowing the business workflow inside out. When you have mapped the operational process yourself, an invalid state transition stands out immediately because the numbers stop making physical sense.</p>
+
+      <h2>3. Explicit State Machines Over Implicit Flags</h2>
+
+      <p>As an operational platform matures, boolean flags (<code>is_paid</code>, <code>is_shipped</code>, <code>is_cancelled</code>) inevitably collide. Sooner or later you discover records that are simultaneously marked cancelled, partially shipped, and fully settled.</p>
+
+      <p>Formalizing core entities around <strong>explicit state machines</strong> eliminates whole categories of silent corruption:</p>
+
+      <ul>
+        <li>Every order, inventory unit, and settlement has a clearly defined set of valid states.</li>
+        <li>Every transition requires explicit preconditions and produces deterministic operational and financial side effects in a single atomic transaction.</li>
+        <li>Illegal jumps are rejected at the domain boundary rather than discovered weeks later by an accountant.</li>
+      </ul>
+
+      <h2>4. Trace Every Unit — and Reconcile Operations Against Finance Continuously</h2>
+
+      <p>Aggregate inventory buckets hide bugs until year-end stocktakes, when the gap is already too old to explain.</p>
+
+      <p>When every individual unit (or batch lot) carries a transparent lifecycle — from initial purchase or production order, through landed cost allocation and internal transfers, all the way to final customer settlement — two things become possible:</p>
+
+      <ul>
+        <li><strong>Continuous Operational-Financial Reconciliation:</strong> Because operational movements and financial ledger entries describe two sides of the same physical business cycle, periodic automated reconciliation between them exposes logic bugs almost immediately. If physical stock moved without a matching financial obligation, or margin shifted without a cost event, reconciliation flags the exact break while context is still fresh.</li>
+        <li><strong>An Append-Only Audit Trail:</strong> Instead of silently overwriting balances in place, recording an immutable trail of who (or which automated job) triggered every state change lets you reconstruct the exact chain of events post-factum rather than guessing how a discrepancy appeared.</li>
+      </ul>
+
+      <h2>5. Speed of Code Generation Should Never Dictate Speed of Deployment</h2>
+
+      <p>Today, a small engineering team using modern AI tooling can write code at a pace that used to require ten developers. That is a genuine advantage — <strong>as long as code volume is never confused with engineering progress</strong>.</p>
+
+      <p>We pay close attention to managing the context window and breaking work into smaller, bounded pieces that AI tools can handle without losing structural invariants. Still, AI cannot replace qualified human review on domain-critical changes.</p>
+
+      <p>When time or review bandwidth is limited, we focus verification on the core business processes first:</p>
+
+      <ul>
+        <li>Based on known input data across realistic multi-step scenarios, we already know the exact inventory states and financial balances the system must produce.</li>
+        <li>End-to-end tests against the live schema verify that state transitions hold, operational and financial totals match, and the core works as expected before we move on and return later for a deeper review of less critical layers.</li>
+        <li>Equally important, we verify not just that the system produced the right number, but that it arrived there in the right way — and we document that architectural decision so shortcuts never quietly become the foundation.</li>
+      </ul>
+
+      <h2>Closing Thought</h2>
+
+      <p>Whether you are running wholesale distribution, multi-currency import/export, manufacturing, or multi-branch service operations, an ERP should never force your team to choose between operational flexibility and financial truth.</p>
+
+      <p>Keep the core small. Map dependencies before writing code. Refuse shortcuts at the foundation. Trace the lifecycle end to end, and let continuous reconciliation keep both humans and AI honest.</p>
+
+      <p><em>Related essay: <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html">From Business Automation to Building a Privacy-First Messenger</a></em></p>
+
+      <hr>
+
+      <h3>About RESALT Studio</h3>
+
+      <p><a href="https://studio.resalt.org">RESALT Studio</a> designs custom operational ERP platforms (built on our battle-tested <a href="https://erp.resalt.org">BUANA ERP</a> core covering multi-currency accounting, landed COGS allocation, and warehouse/order state machines) alongside private enterprise communication infrastructure (<a href="https://resalt.org/enterprise">RESALT Enterprise</a>).</p>
+
+      <p>If your team has outgrown spreadsheets or is fighting a rigid packaged ERP, reach out directly at <code>founder@resalt.org</code>.</p>
+
+      <div class="author-card">
+        <strong>Bulat Sennikov</strong><br>
+        Entrepreneur · Software Architect · Founder of RESALT Studio<br>
+        RESALT: <strong><code>@sennikovb</code></strong> · Email: <code>founder@resalt.org</code><br>
+        <a href="https://studio.resalt.org">RESALT Studio</a> · <a href="https://erp.resalt.org">BUANA ERP</a> · <a href="https://resalt.org">RESALT Messenger</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
