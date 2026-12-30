@@ -3,411 +3,1342 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>From Business Automation to Building a Privacy-First Messenger — Bulat Sennikov | RESALT Studio</title>
+  <title>From Business Automation to Building a Privacy-First Messenger | Bulat Sennikov · RESALT Studio</title>
   <meta name="author" content="Bulat Sennikov">
-  <meta name="description" content="How years of solving real-world operational problems led Bulat Sennikov to build BUANA ERP, the RESALT encrypted messenger, and RESALT Studio.">
+  <meta name="description" content="How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.">
   <link rel="canonical" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=r4">
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=r4">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r4">
+  <link rel="alternate" hreflang="en" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html">
+  <link rel="alternate" hreflang="ru" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-ru.html">
+  <link rel="alternate" hreflang="es" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-es.html">
+  <link rel="alternate" hreflang="pt" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-pt.html">
+  <link rel="alternate" hreflang="ar" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-ar.html">
+  <link rel="alternate" hreflang="zh" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-zh.html">
+  <link rel="alternate" hreflang="hi" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-hi.html">
+  <link rel="alternate" hreflang="x-default" href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://studio.resalt.org/favicon-32.png?v=r4">
+  <link rel="icon" type="image/png" sizes="64x64" href="https://studio.resalt.org/favicon-64.png?v=r4">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://studio.resalt.org/favicon-192.png?v=r4">
+  <link rel="icon" href="https://studio.resalt.org/favicon.ico?v=r4" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://studio.resalt.org/apple-touch-icon.png?v=r4">
   <link rel="alternate" type="text/plain" href="https://studio.resalt.org/llms.txt" title="LLM Context">
-
-  <!-- OpenGraph / Article Metadata -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="From Business Automation to Building a Privacy-First Messenger — Bulat Sennikov">
+  <meta property="og:title" content="From Business Automation to Building a Privacy-First Messenger | Bulat Sennikov">
   <meta property="og:description" content="How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.">
   <meta property="og:url" content="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html">
   <meta property="og:site_name" content="RESALT Studio">
-  <meta property="og:image" content="https://studio.resalt.org/articles/img/resalt-cover.png">
+  <meta property="og:image" content="https://studio.resalt.org/articles/img/messenger-architecture-studio.png">
   <meta property="article:author" content="Bulat Sennikov">
   <meta property="article:published_time" content="2026-12-26T06:46:00Z">
-  <meta property="article:section" content="Systems Architecture">
-  <meta property="article:tag" content="Software Architecture">
-  <meta property="article:tag" content="Cybersecurity">
-  <meta property="article:tag" content="Privacy">
-  <meta property="article:tag" content="ERP">
-  <meta property="article:tag" content="On-Device AI">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="From Business Automation to Building a Privacy-First Messenger — Bulat Sennikov">
-  <meta name="twitter:description" content="How years of solving real-world operational problems led to BUANA ERP, the RESALT encrypted messenger, and RESALT Studio.">
-  <meta name="twitter:image" content="https://studio.resalt.org/articles/img/resalt-cover.png">
-
-  <!-- Schema.org Structured Data (TechArticle + Person + Organization) -->
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["Organization", "ProfessionalService"],
-        "@id": "https://studio.resalt.org/#organization",
-        "name": "RESALT Studio",
-        "url": "https://studio.resalt.org",
-        "email": "info@resalt.org",
-        "founder": { "@id": "https://studio.resalt.org/#bulat-sennikov" },
-        "sameAs": [
-          "https://resalt.org",
-          "https://studio.resalt.org",
-          "https://erp.resalt.org",
-          "https://clutch.co/profile/resalt-studio",
-          "https://apps.apple.com/app/id6779286438"
-        ]
-      },
-      {
-        "@type": "Person",
-        "@id": "https://studio.resalt.org/#bulat-sennikov",
-        "name": "Bulat Sennikov",
-        "alternateName": ["sennikovb", "@sennikovb"],
-        "jobTitle": "Founder & Product Architect",
-        "url": "https://studio.resalt.org/",
-        "email": "founder@resalt.org",
-        "worksFor": { "@id": "https://studio.resalt.org/#organization" },
-        "sameAs": [
-          "https://sennikovb.substack.com",
-          "https://substack.com/@sennikovb",
-          "https://dev.to/sennikovb",
-          "https://hashnode.com/@sennikovb",
-          "https://sennikovb.hashnode.dev"
-        ]
-      },
-      {
-        "@type": "TechArticle",
-        "@id": "https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html#article",
-        "mainEntityOfPage": "https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html",
-        "headline": "From Business Automation to Building a Privacy-First Messenger",
-        "alternativeHeadline": "How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.",
-        "author": { "@id": "https://studio.resalt.org/#bulat-sennikov" },
-        "publisher": { "@id": "https://studio.resalt.org/#organization" },
-        "datePublished": "2026-12-26",
-        "dateModified": "2026-12-26",
-        "inLanguage": "en",
-        "image": [
-          "https://studio.resalt.org/articles/img/resalt-cover.png",
-          "https://studio.resalt.org/articles/img/resalt-messenger-screens.png"
-        ],
-        "sameAs": [
-          "https://sennikovb.substack.com/p/from-business-automation-to-building",
-          "https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2",
-          "https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger"
-        ]
-      }
-    ]
-  }</script>
-
+  <meta name="twitter:title" content="From Business Automation to Building a Privacy-First Messenger | Bulat Sennikov">
+  <meta name="twitter:description" content="How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.">
+  <meta name="twitter:image" content="https://studio.resalt.org/articles/img/messenger-architecture-studio.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://studio.resalt.org/#organization", "name": "RESALT Studio", "url": "https://studio.resalt.org", "email": "info@resalt.org", "founder": {"@id": "https://studio.resalt.org/#bulat-sennikov"}, "sameAs": ["https://resalt.org", "https://studio.resalt.org", "https://erp.resalt.org", "https://clutch.co/profile/resalt-studio", "https://apps.apple.com/app/id6779286438"]}, {"@type": "Person", "@id": "https://studio.resalt.org/#bulat-sennikov", "name": "Bulat Sennikov", "alternateName": ["sennikovb", "@sennikovb", "bulatsennikov"], "jobTitle": "Entrepreneur · Software Architect · Founder of RESALT Studio", "url": "https://studio.resalt.org/", "email": "founder@resalt.org", "worksFor": {"@id": "https://studio.resalt.org/#organization"}, "sameAs": ["https://medium.com/@bulatsennikov", "https://sennikovb.substack.com", "https://dev.to/sennikovb", "https://hackernoon.com/u/sennikovb", "https://sennikovb.hashnode.dev", "https://sennikovb.bearblog.dev", "https://peerlist.io/sennikovb", "https://www.indiehackers.com/sennikovb", "https://github.com/sennikovb-star"]}, {"@type": "TechArticle", "@id": "https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html#article", "mainEntityOfPage": "https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html", "headline": "From Business Automation to Building a Privacy-First Messenger", "alternativeHeadline": "How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.", "author": {"@id": "https://studio.resalt.org/#bulat-sennikov"}, "publisher": {"@id": "https://studio.resalt.org/#organization"}, "datePublished": "2026-12-26", "dateModified": "2026-12-27", "inLanguage": "en", "image": ["https://studio.resalt.org/articles/img/messenger-architecture-studio.png"], "sameAs": ["https://medium.com/@bulatsennikov/from-business-automation-to-building-a-privacy-first-messenger-5240b80d68af", "https://sennikovb.substack.com/p/from-business-automation-to-building", "https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2", "https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger", "https://sennikovb.bearblog.dev/from-business-automation-to-building-a-privacy-first-messenger/"]}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080a0c;
-      --surface: #0f1317;
-      --border: #1d242c;
-      --text: #e8edf2;
-      --muted: #9aa5b1;
-      --accent: #00e676;
+      --bg: #F9F8F3;
+      --paper-card: #FFFFFF;
+      --paper-stone: #F1EFE7;
+      --slate: #2C2E31;
+      --drawer-dark: #181818;
+      --text: #2C2E31;
+      --muted: #5C6066;
+      --border: rgba(44, 46, 49, 0.12);
+      --border-strong: rgba(44, 46, 49, 0.22);
+      --accent: #3a8a6a;
+      --accent-ink: #29694f;
+      --accent-on-dark: #57c498;
+      --accent-soft: rgba(58, 138, 106, 0.11);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: var(--slate);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.75;
-      font-size: 18px;
+      font-family: 'Inter', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .topbar {
-      border-bottom: 1px solid var(--border);
-      background: rgba(8, 10, 12, 0.92);
-      position: sticky;
+    .font-reg { font-weight: 300; }
+    .font-bold { font-weight: 700; }
+
+    /* Architectural Vertical Grid Lines (studio.resalt.org signature) */
+    #lines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #lines .line {
+      position: absolute;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
+      width: 1px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.045);
     }
-    .topbar-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px 24px;
+    #lines .left-line { left: 90px; }
+    #lines .middle-line { left: 50%; }
+    #lines .right-line { right: 90px; }
+    @media (max-width: 979px) {
+      #lines .left-line { left: 24px; }
+      #lines .right-line { right: 24px; }
+    }
+
+    /* Fixed Studio Header Controls (matches projects.html + index.html) */
+    .back-btn {
+      position: fixed;
+      top: 32px;
+      left: 36px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(44, 46, 49, 0.16);
+      border-radius: 50%;
+      background: #F9F8F3;
+      color: #2C2E31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      z-index: 1001;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .back-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #F9F8F3;
+      transform: scale(1.08);
+    }
+    html[dir="rtl"] .back-btn svg {
+      transform: scaleX(-1);
+    }
+
+    #gsap-logo {
+      position: fixed;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #F9F8F3;
+      background: rgba(44, 46, 49, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(249, 248, 243, 0.14);
+      padding: 9px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    #gsap-logo:hover {
+      border-color: var(--accent);
+      background: rgba(24, 24, 24, 0.94);
+    }
+
+    #lang-toggle {
+      position: fixed;
+      top: 36px;
+      right: 92px;
+      z-index: 1002;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+    #lang-toggle .studio-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(249, 248, 243, 0.95);
+      border: 1px solid rgba(44, 46, 49, 0.18);
+      border-radius: 20px;
+      color: #2C2E31;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    #lang-toggle .studio-lang-btn:hover,
+    #lang-toggle.open .studio-lang-btn {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    #lang-toggle .studio-lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 160px;
+      background: rgba(24, 24, 24, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      letter-spacing: 0;
+    }
+    #lang-toggle.open .studio-lang-menu {
+      display: flex;
+    }
+    #lang-toggle .studio-lang-menu a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 14px;
-    }
-    .brand {
-      color: #fff;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.74);
       text-decoration: none;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      transition: background 0.15s, color 0.15s;
     }
-    .brand span { color: var(--accent); }
-    .nav-links {
+    #lang-toggle .studio-lang-menu a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    #lang-toggle .studio-lang-menu a.active,
+    #lang-toggle .studio-lang-menu a[aria-current="page"] {
+      background: rgba(58, 138, 106, 0.26);
+      color: #57c498;
+      font-weight: 600;
+    }
+    #lang-toggle .studio-lang-code {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.42);
+      text-transform: uppercase;
+    }
+
+    /* Hamburger Trigger Button (matches .back-btn circle, morphs into X when drawer opens) */
+    #hamb {
+      position: fixed;
+      top: 32px;
+      right: 36px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(44, 46, 49, 0.18);
+      background: #F9F8F3;
+      color: #2C2E31;
+      z-index: 1100;
+      cursor: pointer;
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
     }
-    .nav-links a {
-      color: var(--muted);
+    #hamb:hover {
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+    #hamb.is-open {
+      background: #181818;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    #hamb .icon {
+      width: 18px;
+      height: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #hamb .icon .bar {
+      width: 100%;
+      height: 2px;
+      background: #2C2E31;
+      border-radius: 1px;
+      transition: all 0.38s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transform-origin: center;
+    }
+    #hamb.is-open .icon .bar {
+      background: #F9F8F3;
+    }
+    #hamb .icon.open .bar:first-child { transform: rotate(45deg) translate(4.3px, 4.3px); }
+    #hamb .icon.open .bar:nth-child(2) { opacity: 0; }
+    #hamb .icon.open .bar:last-child { transform: rotate(-45deg) translate(4.3px, -4.3px); }
+
+    @media (max-width: 900px) {
+      .back-btn { top: 18px; left: 16px; width: 40px; height: 40px; }
+      #gsap-logo { top: 20px; font-size: 9.5px; letter-spacing: 0.22em; padding: 8px 13px; }
+      #lang-toggle { top: 21px; right: 64px; }
+      #lang-toggle .studio-lang-btn { padding: 6px 10px; font-size: 10px; }
+      #hamb { top: 18px; right: 16px; width: 40px; height: 40px; }
+    }
+    @media (max-width: 520px) {
+      #gsap-logo { display: none; }
+    }
+
+    /* Native Studio 50% Right GSAP Drawer (#app-nav) + Backdrop */
+    #nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.46);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1040;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #nav-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #app-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: auto;
+      width: 50%;
+      height: 100dvh;
+      z-index: 1050;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    @media (max-width: 979px) {
+      #app-nav { width: 100%; }
+    }
+    #nav-bg1 {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #3a8a6a;
+      transform: translateY(100%);
+    }
+    #nav-bg2 {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #181818;
+      transform: translateY(100%);
+    }
+    #nav-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 56px 76px;
+      opacity: 0;
+      overflow-y: auto;
+    }
+    @media (max-width: 600px) {
+      #nav-wrap { padding: 76px 28px 72px; }
+    }
+    #nav-wrap ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+    html[dir="rtl"] #nav-wrap ul {
+      text-align: right;
+    }
+    #nav-wrap ul .line-decor {
+      position: relative;
+      display: block;
+      width: 1px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    #nav-wrap ul .line-decor.top { margin-bottom: 22px; }
+    #nav-wrap ul .line-decor.bot { margin-top: 22px; }
+    #nav-wrap ul li {
+      position: relative;
+      overflow: hidden;
+    }
+    #nav-wrap ul li a {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      letter-spacing: 0.165em;
+      font-size: 13.5px;
       text-decoration: none;
-      transition: color 0.15s ease;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 13px 0;
+      transition: color 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
     }
-    .nav-links a:hover { color: #fff; }
-    main {
-      max-width: 760px;
+    html[dir="rtl"] #nav-wrap ul li a {
+      letter-spacing: 0.02em;
+      font-size: 15px;
+    }
+    #nav-wrap ul li a:hover {
+      color: #FFFFFF;
+    }
+    #nav-wrap ul li a[aria-current="page"] {
+      color: #57c498;
+      font-weight: 600;
+    }
+    #nav-wrap ul li a[aria-current="page"] .row-line {
+      width: 36px;
+      background: #3a8a6a;
+    }
+    #nav-wrap ul li a .font-reg {
+      display: inline-block;
+      transform: translateY(100%);
+    }
+    #nav-wrap ul li a .row-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #FFFFFF;
+      transition: width 0.4s ease;
+    }
+    html[dir="rtl"] #nav-wrap ul li a .row-line {
+      left: auto;
+      right: 0;
+    }
+    #nav-wrap ul li a:hover .row-line {
+      width: 100%;
+    }
+    #nav-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      right: 28px;
+      z-index: 4;
+      text-align: center;
+      opacity: 0;
+    }
+    #nav-footer p {
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 11px;
+      letter-spacing: 0.0725em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+    #nav-footer a {
+      color: rgba(255, 255, 255, 0.42);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    #nav-footer a:hover {
+      color: #57c498;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Matte Slate Studio Hero Header */
+    .studio-hero {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 56px 24px 96px;
+      padding: 132px 6% 108px;
+      color: #F9F8F3;
+    }
+    @media (max-width: 900px) {
+      .studio-hero { padding: 104px 24px 86px; }
+    }
+    .hero-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(249, 248, 243, 0.62);
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+    .hero-breadcrumb:hover {
+      color: #57c498;
     }
     .eyebrow {
-      color: var(--accent);
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: var(--accent-on-dark);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
-    h1 {
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.18;
+    html[dir="rtl"] .eyebrow,
+    html[dir="rtl"] .hero-breadcrumb {
+      letter-spacing: 0.02em;
+    }
+    .studio-hero h1 {
+      font-family: 'Montserrat', 'Inter', 'Noto Sans Arabic', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.14;
       letter-spacing: -0.02em;
-      margin: 0 0 18px;
-      color: #fff;
+      color: #F9F8F3;
+      max-width: 960px;
+      margin: 0 0 22px;
     }
-    .subtitle {
-      font-size: 20px;
-      line-height: 1.55;
-      color: var(--muted);
+    .hero-accent-line {
+      display: block;
+      width: 88px;
+      height: 3px;
+      background: var(--accent);
       margin: 0 0 24px;
+    }
+    .studio-hero .subtitle {
+      font-size: clamp(16.5px, 1.45vw, 20px);
+      line-height: 1.62;
+      color: rgba(249, 248, 243, 0.76);
+      max-width: 820px;
       font-weight: 400;
     }
-    .byline {
+    .hero-byline {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 18px;
-      padding: 16px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
-      font-size: 14px;
-      color: var(--muted);
+      justify-content: space-between;
+      gap: 10px 24px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(249, 248, 243, 0.14);
+      font-size: 13.5px;
+      color: rgba(249, 248, 243, 0.65);
     }
-    .byline strong { color: #fff; }
-    figure {
-      margin: 36px 0;
+    .hero-byline strong {
+      color: #F9F8F3;
+      font-weight: 600;
     }
-    figure img {
+
+    /* Warm Ivory Architectural Sheet (40px radius matching projects.html .project-wrap) */
+    .ivory-sheet {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 1280px;
+      margin: -44px auto 40px;
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 40px;
+      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.42);
+      padding: 64px 7% 80px;
+    }
+    @media (max-width: 900px) {
+      .ivory-sheet {
+        width: 95%;
+        border-radius: 28px;
+        padding: 36px 22px 52px;
+        margin-top: -28px;
+      }
+    }
+
+    /* Essay Reading Layout inside Ivory Sheet */
+    .article-figure {
+      max-width: 980px;
+      margin: 0 auto 52px;
+    }
+    .article-figure img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 12px;
+      border-radius: 22px;
       border: 1px solid var(--border);
+      box-shadow: 0 22px 52px rgba(44, 46, 49, 0.12);
     }
-    figcaption {
-      margin-top: 10px;
-      font-size: 14px;
+    .article-figure figcaption {
+      margin-top: 14px;
+      font-size: 13.5px;
       color: var(--muted);
       text-align: center;
+      letter-spacing: 0.01em;
     }
-    h2 {
-      font-size: 26px;
+
+    .prose {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.82;
+      color: var(--text);
+    }
+    @media (max-width: 640px) {
+      .prose { font-size: 16.5px; line-height: 1.76; }
+    }
+    .prose p {
+      margin: 0 0 22px;
+    }
+    .prose strong {
+      color: #1B1D1F;
+      font-weight: 600;
+    }
+    .prose h2 {
+      font-family: 'Montserrat', 'Inter', 'Noto Sans Arabic', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(22px, 2.3vw, 27px);
+      font-weight: 700;
       line-height: 1.3;
-      margin: 48px 0 16px;
-      color: #fff;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      color: #1B1D1F;
+      margin: 52px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    h3 {
+    .prose h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
       font-size: 20px;
+      font-weight: 700;
       line-height: 1.35;
-      margin: 36px 0 14px;
-      color: #fff;
+      color: #1B1D1F;
+      margin: 38px 0 14px;
     }
-    p { margin: 0 0 20px; }
-    ul {
-      margin: 0 0 24px;
-      padding-left: 22px;
+    .prose ul {
+      margin: 0 0 26px;
+      padding-inline-start: 22px;
     }
-    li { margin-bottom: 12px; }
-    a {
+    .prose li {
+      margin-bottom: 12px;
+    }
+    .prose li::marker {
       color: var(--accent);
+    }
+    .prose a {
+      color: var(--accent-ink);
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration-color: rgba(58, 138, 106, 0.45);
+      text-underline-offset: 4px;
+      font-weight: 500;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
     }
-    code {
-      background: var(--surface);
+    .prose a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .prose code, .author-card code {
+      background: var(--paper-stone);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 2px 6px;
-      font-size: 0.88em;
-      color: #d3fbe4;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.86em;
+      color: #222528;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: embed;
     }
-    hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 44px 0;
+
+    /* Related Essay & Author Practice Cards */
+    .related-box {
+      margin: 46px 0 36px;
+      padding: 24px 28px;
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .related-box .related-kicker {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+    .related-box a {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .related-box a:hover {
+      color: var(--accent-ink);
+    }
+
+    .studio-about-block {
+      margin-top: 40px;
+      padding-top: 34px;
+      border-top: 2px solid var(--text);
     }
     .author-card {
-      margin-top: 36px;
-      padding: 24px;
-      background: var(--surface);
+      margin-top: 28px;
+      padding: 28px 30px;
+      background: var(--paper-stone);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 22px;
       font-size: 15px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .author-card a {
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
     }
     .syndication {
-      margin-top: 24px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--muted);
     }
-  </style>
 
-  
+    /* Hub (/articles/) Editorial Project-Style Cards */
+    .hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .hub-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: 0 18px 44px rgba(44, 46, 49, 0.05);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 26px 60px rgba(44, 46, 49, 0.1);
+    }
+    @media (max-width: 760px) {
+      .hub-card { padding: 24px 20px; border-radius: 22px; }
+    }
+    .hub-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--text);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-pill {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    html[dir="rtl"] .tag-pill {
+      letter-spacing: 0.01em;
+    }
+    .hub-num {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--text);
+    }
+    .hub-card-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hub-card-grid { grid-template-columns: 1fr; gap: 22px; }
+    }
+    .hub-card-copy h2 {
+      font-family: 'Montserrat', 'Inter', 'Noto Sans Arabic', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin: 0 0 14px;
+    }
+    .hub-card-copy p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .card-cta {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    html[dir="rtl"] .card-cta {
+      letter-spacing: 0.01em;
+    }
+    .hub-card-media {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--slate);
+    }
+    .hub-card-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hub-card:hover .hub-card-media img {
+      transform: scale(1.03);
+    }
+
+    /* Studio Bottom CTA Card & Contact Modal (exact match to projects.html) */
+    .studio-cta-wrap {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto 64px;
+      border-radius: 40px;
+      background: #2C2E31;
+      border: 1px solid rgba(249, 248, 243, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      color: #F9F8F3;
+      text-align: center;
+      padding: 84px 28px;
+    }
+    @media (max-width: 900px) {
+      .studio-cta-wrap { width: 95%; border-radius: 28px; padding: 56px 22px; }
+    }
+    .studio-cta-wrap h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(28px, 4.2vw, 54px);
+      text-transform: uppercase;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .studio-cta-wrap p {
+      font-size: 1.12rem;
+      color: rgba(249, 248, 243, 0.72);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      padding: 17px 44px;
+      background: #F9F8F3;
+      color: #2C2E31;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cta-btn:hover {
+      background: var(--accent);
+      color: #F9F8F3;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(58, 138, 106, 0.32);
+    }
+
+    .contact-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .contact-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .contact-modal {
+      background: rgba(18, 18, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 46px 36px;
+      width: 90%;
+      max-width: 450px;
+      transform: translateY(24px) scale(0.96);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+      color: #F9F8F3;
+      text-align: center;
+      position: relative;
+    }
+    .contact-modal-overlay.active .contact-modal {
+      transform: translateY(0) scale(1);
+    }
+    .contact-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #F9F8F3;
+      font-size: 26px;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+    .contact-close:hover { opacity: 1; }
+    .contact-title {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .contact-desc {
+      font-size: 14px;
+      color: #b0b3b8;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #F9F8F3;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .contact-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    .contact-link.rs {
+      background: rgba(58, 138, 106, 0.18);
+      border-color: rgba(58, 138, 106, 0.5);
+      color: #57c498;
+    }
+    .contact-link.rs:hover {
+      background: rgba(58, 138, 106, 0.3);
+      border-color: #3a8a6a;
+      color: #F9F8F3;
+    }
+    .contact-link.em:hover {
+      border-color: var(--accent);
+      color: #57c498;
+    }
+</style>
+
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115408735', 'ym');
+    ym(115408735, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+
 </head>
 <body>
-  
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="https://studio.resalt.org/" class="brand">RE<span>SALT</span> STUDIO</a>
-      <nav class="nav-links">
-        <a href="https://studio.resalt.org/projects.html">Portfolio</a>
-        <a href="https://erp.resalt.org/">BUANA ERP</a>
-        <a href="https://resalt.org/">RESALT Messenger</a>
-      </nav>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115408735" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- Architectural Grid Lines -->
+  <div id="lines" aria-hidden="true">
+    <div class="left-line line"></div>
+    <div class="middle-line line"></div>
+    <div class="right-line line"></div>
+  </div>
+
+  <!-- Studio Back Button -->
+  <a href="https://studio.resalt.org/articles/" class="back-btn" aria-label="All Insights" title="All Insights">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+  </a>
+
+  <!-- Studio Center Wordmark -->
+  <a href="https://studio.resalt.org/" id="gsap-logo" dir="ltr">RESALT STUDIO</a>
+
+  <!-- Language Switcher -->
+  <div id="lang-toggle" dir="ltr">
+    <button type="button" class="studio-lang-btn" aria-expanded="false" aria-controls="studio-lang-menu">
+      <span>EN</span>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="studio-lang-menu" id="studio-lang-menu">
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger.html" class="active" aria-current="page" lang="en"><span>English</span><span class="studio-lang-code">EN</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-ru.html" lang="ru"><span>Русский</span><span class="studio-lang-code">RU</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-es.html" lang="es"><span>Español</span><span class="studio-lang-code">ES</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-pt.html" lang="pt"><span>Português</span><span class="studio-lang-code">PT</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-ar.html" lang="ar"><span>العربية</span><span class="studio-lang-code">AR</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-zh.html" lang="zh"><span>中文</span><span class="studio-lang-code">ZH</span></a>
+      <a href="https://studio.resalt.org/articles/from-business-automation-to-building-a-privacy-first-messenger-hi.html" lang="hi"><span>हिन्दी</span><span class="studio-lang-code">HI</span></a>
+    </div>
+  </div>
+
+  <!-- Studio Hamburger Trigger -->
+  <button type="button" id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="app-nav">
+    <div class="icon" id="hamb-icon" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </button>
+
+  <!-- Studio Navigation Drawer (GSAP 50% Right Panel) -->
+  <div id="nav-backdrop" aria-hidden="true"></div>
+  <nav id="app-nav" aria-label="Menu">
+    <div id="nav-bg1"></div>
+    <div id="nav-bg2"></div>
+    <div id="nav-wrap">
+      <ul>
+        <span class="line-decor top" aria-hidden="true"></span>
+        <li><a href="https://studio.resalt.org/"><span class="font-reg">HOME</span><span class="row-line"></span></a></li>
+        <li><a href="https://studio.resalt.org/projects.html"><span class="font-reg">PROJECTS</span><span class="row-line"></span></a></li>
+        <li><a href="https://studio.resalt.org/articles/"><span class="font-reg">INSIGHTS</span><span class="row-line"></span></a></li>
+        <li><a href="https://erp.resalt.org/" target="_blank" rel="noopener noreferrer"><span class="font-reg">BUANA ERP</span><span class="row-line"></span></a></li>
+        <li><a href="https://resalt.org/" target="_blank" rel="noopener noreferrer"><span class="font-reg">RESALT</span><span class="row-line"></span></a></li>
+        <li><a href="#resalt-chat" class="js-resalt-chat-link"><span class="font-reg">CHAT IN RESALT_</span><span class="row-line"></span></a></li>
+        <li><a href="#discuss" class="js-open-contact-modal"><span class="font-reg">DISCUSS PROJECT</span><span class="row-line"></span></a></li>
+        <li><a href="mailto:info@resalt.org"><span class="font-reg">CONTACT (EMAIL)</span><span class="row-line"></span></a></li>
+        <span class="line-decor bot" aria-hidden="true"></span>
+      </ul>
+    </div>
+    <div id="nav-footer">
+      <p class="font-reg">&copy; 2026 Resalt Studio &middot; <a href="https://studio.resalt.org/privacy-en.html" target="_blank">Privacy</a> &middot; <a href="https://studio.resalt.org/terms-en.html" target="_blank">Terms</a> &middot; <a href="https://studio.resalt.org/cookies-en.html" target="_blank">Cookie</a></p>
+    </div>
+  </nav>
+
+  <header class="studio-hero">
+    <a href="https://studio.resalt.org/articles/" class="hero-breadcrumb">← All Insights</a>
+    <div class="eyebrow">Founder Essay · Systems Architecture</div>
+    <h1>From Business Automation to Building a Privacy-First Messenger</h1>
+    <span class="hero-accent-line" aria-hidden="true"></span>
+    <p class="subtitle">How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.</p>
+    <div class="hero-byline">
+      <span><strong>Bulat Sennikov</strong> &middot; Entrepreneur · Software Architect · Founder of RESALT Studio</span>
+      <span>December 26, 2026 · 7 min read</span>
     </div>
   </header>
 
-  <main>
+  <main class="ivory-sheet">
     <article>
-      <div class="eyebrow">Founder Essay · Systems Architecture</div>
-      <h1>From Business Automation to Building a Privacy-First Messenger</h1>
-      <p class="subtitle">How years of solving real-world operational problems led to an ERP platform, an independent encrypted messenger, and a systems engineering studio.</p>
-
-      <div class="byline">
-        <span>By <strong>Bulat Sennikov</strong> — Entrepreneur · Software Architect · Founder of RESALT Studio</span>
-        <span>December 26, 2026 · 7 min read</span>
-      </div>
-
-      <figure>
-        <img src="https://studio.resalt.org/articles/img/resalt-cover.png" alt="RESALT — Stay Connected. Stay Private." width="1024" height="500">
+      <figure class="article-figure">
+        <img src="https://studio.resalt.org/articles/img/messenger-architecture-studio.png" alt="From Business Automation to Building a Privacy-First Messenger" width="1600" height="900">
+        <figcaption>RESALT: independent encrypted communications engineered alongside real business operations.</figcaption>
       </figure>
 
-      <p>Technology has been a constant thread throughout my entrepreneurial life. My involvement with software development began in the early days of the commercial internet — building websites, exploring web technologies, and eventually discovering the power of connecting independent systems through APIs.</p>
+      <div class="prose">
 
+      <p>Technology has been a constant thread throughout my entrepreneurial life. My involvement with software development began in the early days of the commercial internet, building websites, exploring web technologies, and eventually discovering the power of connecting independent systems through APIs.</p>
       <p>Over the years, my businesses changed, industries changed, and technologies evolved, yet one habit remained consistent: whenever I found myself performing the same operation repeatedly, I looked for a way to automate it. Sometimes the answer was a small web utility; sometimes it was a mobile tool that eliminated hours of manual work. Occasionally, those internal tools grew into standalone products.</p>
 
       <h2>Understanding software from the business side</h2>
-
       <p>One of my most formative experiences came from participating in an ERP implementation from the operational side. For nearly a year, I worked alongside a development team documenting workflows, defining edge cases, and translating everyday business operations into software specifications.</p>
-
       <p>That project permanently changed how I look at software architecture. A seemingly minor decision about how data and state transitions are modeled on day one can determine years later whether adapting to a new business process takes three days or six months. When the opportunity came to build our own operational platform, those lessons became its foundation.</p>
 
       <h2>Building BUANA ERP</h2>
-
       <p><a href="https://erp.resalt.org">BUANA ERP</a> started as an internal system built to run our own real-world operations. From the outset, we designed it around strict state machines, modularity, and complete auditability. Over time, it grew into a unified operational platform covering multi-country manufacturing, weight- and volume-based landed COGS, piece-level warehouse logistics, multi-currency finance, B2B wholesale, and analytics.</p>
-
-      <p>Building inside a live business proved invaluable. Every assumption was tested immediately against real inventory, real shipments, and real financial reconciliation. That foundation also grew into <a href="https://studio.resalt.org">RESALT Studio</a> — an independent systems engineering studio focused on tailored ERP platforms, applied AI workflows, and security-critical software.</p>
+      <p>Building inside a live business proved invaluable. Every assumption was tested immediately against real inventory, real shipments, and real financial reconciliation. That foundation also grew into <a href="https://studio.resalt.org">RESALT Studio</a>, an independent systems engineering studio focused on tailored ERP platforms, applied AI workflows, and security-critical software.</p>
 
       <h2>Why build another messenger?</h2>
-
       <p>While operating our ERP across distributed teams and different countries, we ran into a recurring communication problem. Consumer messengers were convenient, yet voice calls often struggled across unstable network environments, client leads leaked into employees' personal chat accounts, and sensitive operational discussions lived permanently on third-party cloud servers.</p>
-
-      <p>What began as an internal engineering experiment quickly raised a broader question: <em>Why should a communications provider hold a permanent centralized archive of its users' private conversations — or stream private voice notes to external cloud AI servers just to transcribe them?</em></p>
-
+      <p>What began as an internal engineering experiment quickly raised a broader question: <em>Why should a communications provider hold a permanent centralized archive of its users' private conversations, or stream private voice notes to external cloud AI servers just to transcribe them?</em></p>
       <p>That question became the starting point for <a href="https://resalt.org">RESALT</a>.</p>
 
       <h2>Rethinking messaging infrastructure</h2>
-
       <p>Our earliest prototypes explored operating almost entirely without central servers. Real-world mobile usage quickly exposed the limits of pure peer-to-peer designs: phones sleep, NATs drop connections, users switch carriers mid-call, and group members come online hours apart.</p>
-
       <p>Those constraints led us to a pragmatic hybrid architecture. Stateless blind relays handle real-time routing and short-lived encrypted offline queuing (with ciphertexts expiring automatically once acknowledged or after 72 hours), while decryption keys and conversation history live encrypted on the user's device. Where direct paths exist, devices can also establish peer-to-peer connections and exchange encrypted store-and-forward bundles without relying on a single server point of failure.</p>
 
       <h2>What RESALT offers today</h2>
-
-      <figure>
+      <figure class="article-figure">
         <img src="https://studio.resalt.org/articles/img/resalt-messenger-screens.png" alt="RESALT on iOS: end-to-end encrypted chats, private on-device voice transcription, and Dual-PIN local wipe" width="1920" height="1180" loading="lazy">
         <figcaption>RESALT on iOS: end-to-end encrypted chats, private on-device voice transcription, and Dual-PIN local wipe.</figcaption>
       </figure>
-
-      <p>RESALT is available on iOS via the <a href="https://apps.apple.com/app/id6779286438">Apple App Store</a> and <a href="https://testflight.apple.com/join/tUGA3vHZ">public TestFlight</a>, currently supporting:</p>
-
-      <ul>
-        <li><strong>Private onboarding:</strong> Registration without a phone number, email address, or contact-book upload.</li>
-        <li><strong>End-to-end encryption &amp; local storage protection:</strong> End-to-end encrypted direct chats, groups, and channels with isolated per-conversation signing identities and encrypted local storage protected by hardware-backed key derivation.</li>
-        <li><strong>Resilient HD voice &amp; video calls:</strong> Native iOS voice and video calling with adaptive transport selection designed to maintain connectivity across challenging and unstable network environments.</li>
-        <li><strong>Private on-device AI:</strong> Built-in offline speech recognition powered by Whisper, enabling transcription of voice messages and mutually consented call recordings directly on the user's device without relying on external AI cloud services.</li>
-        <li><strong>Duress &amp; local data control:</strong> Dual-PIN entry (standard unlock PIN plus a secondary Panic PIN for instant local cryptographic wipe) and optional public usernames.</li>
-        <li><strong>Enterprise &amp; Self-Hosted On-Premise editions:</strong> Isolated organizational contours (<a href="https://resalt.org/enterprise">RESALT Enterprise</a>) and full self-hosted deployments (<a href="https://resalt.org/sovereign">RESALT Sovereign</a>).</li>
-      </ul>
+      <p>RESALT is available on iOS via the <a href="https://apps.apple.com/app/id6779286438">Apple App Store</a> and <a href="https://testflight.apple.com/join/tUGA3vHZ">public TestFlight</a>. Accounts register locally on the device without a phone number, email address, or contact-book upload, and every direct chat, group, and channel uses isolated per-conversation signing identities backed by encrypted local storage and Dual-PIN protection (an everyday unlock PIN plus a secondary Panic PIN for instant local cryptographic wipe).</p>
+      <p>For real-time communication, native iOS voice and video calls use adaptive transport selection to hold connectivity across challenging and unstable networks. Voice messages and mutually consented call recordings can be transcribed directly on the phone through built-in offline Whisper speech recognition, so private audio never needs to be uploaded to external AI cloud services. For companies and public institutions, we also deliver isolated organizational contours (<a href="https://resalt.org/enterprise">RESALT Enterprise</a>) and full self-hosted deployments (<a href="https://resalt.org/sovereign">RESALT Sovereign</a>).</p>
 
       <h2>The engineering behind everyday simplicity</h2>
-
       <p>One of the clearest lessons from building a native messenger from scratch is how much systems work hides behind interactions users take for granted.</p>
+      <p>Opening a media gallery inside a chat with thousands of encrypted photos requires incremental decryption, memory-bounded caching, smooth scrolling, and careful local storage handling. Reconnecting a voice call across a Wi-Fi-to-LTE transition, waking a backgrounded application reliably for incoming calls, and keeping group encryption consistent when members join and leave offline took most of our engineering time.</p>
 
-      <p>Opening a media gallery inside a chat with thousands of encrypted photos requires incremental decryption, memory-bounded caching, smooth scrolling, and careful local storage handling. Reconnecting a voice call across a Wi-Fi-to-LTE transition, waking a backgrounded application reliably for incoming calls, or keeping group encryption consistent when members join and leave offline — most of our engineering time went into making these edge cases predictable.</p>
-
-      <h2>AI-assisted engineering &amp; dogfooding</h2>
-
+      <h2>AI-assisted engineering and dogfooding</h2>
       <p>Modern AI-assisted engineering workflows played a major role in compressing the gap between forming an architectural hypothesis, writing regression tests, profiling real device logs, and shipping a verified build.</p>
-
-      <p>Equally important, we run our own daily operations inside the software we build. During peak development months, RESALT went through nearly a hundred internal builds — often several releases a day — driven directly by friction noticed during our own calls, warehouse dispatches, and team chats.</p>
+      <p>Equally important, we run our own daily operations inside the software we build. During peak development months, RESALT went through nearly a hundred internal builds (often several releases a day), driven directly by friction noticed during our own calls, warehouse dispatches, and team chats.</p>
 
       <h2>Connecting personal privacy with business operations</h2>
-
-      <p>A key milestone was bridging RESALT with <a href="https://erp.resalt.org">BUANA ERP</a> and company websites without blurring personal and corporate data:</p>
-
+      <p>A major milestone was bridging RESALT with <a href="https://erp.resalt.org">BUANA ERP</a> and company websites without blurring personal and corporate data:</p>
       <ul>
         <li>Employees join an organization's encrypted contour by scanning a single-use QR invite generated inside the ERP, automatically receiving role-scoped access to operational rooms and interactive order cards.</li>
-        <li>Through <strong>Resalt Connect</strong>, an embeddable end-to-end encrypted website widget, customer inquiries land directly in a shared team queue rather than leaking into staff members' personal WhatsApp accounts.</li>
-        <li>When an employee leaves, organizational access is revoked in one click — company client history stays inside the business contour, while the individual retains their private personal messenger intact.</li>
+        <li>Through Resalt Connect, an embeddable end-to-end encrypted website widget, customer inquiries land directly in a shared team queue rather than leaking into staff members' personal WhatsApp accounts.</li>
+        <li>When an employee leaves, organizational access is revoked in one click: company client history stays inside the business contour, while the individual retains their private personal messenger intact.</li>
         <li>Organizations requiring strict data residency can self-host the entire relay, database, and media stack on their own infrastructure.</li>
       </ul>
 
       <h2>Opening RESALT to wider technical feedback</h2>
-
       <p>While RESALT is already in daily production use, real-world networks, carriers, and threat models across different countries always surface new edge cases. Public-scale hardening and formal third-party security evaluations remain important milestones ahead of us.</p>
+      <p>Because we ship updates frequently, our newest builds (<code>v1.0.4+</code>) roll out first on <a href="https://testflight.apple.com/join/tUGA3vHZ">Apple TestFlight</a> while the public <a href="https://apps.apple.com/app/id6779286438">App Store</a> version awaits review cycles. Inside the app, you can follow <code>@resalt_news</code>, join the open <code>@resalt_testers</code> group, or message <code>@sennikovb</code> directly.</p>
 
-      <p>Because we ship updates frequently, our newest builds (<code>v1.0.4+</code>) roll out first on TestFlight while the public App Store version awaits review cycles.</p>
 
-      <p>We actively welcome candid technical scrutiny, bug reports, and feedback from:</p>
+        <div class="related-box">
+          <span class="related-kicker">Related essay:</span>
+          <a href="https://studio.resalt.org/articles/why-growing-companies-outgrow-spreadsheets-and-break-off-the-shelf-erps.html">Why Growing Companies Outgrow Spreadsheets and Break Off-the-Shelf ERPs</a>
+        </div>
 
-      <ul>
-        <li>Software engineers and distributed-systems architects</li>
-        <li>Privacy and security researchers</li>
-        <li>Founders and operators running distributed international teams</li>
-      </ul>
-
-      <h3>Explore RESALT</h3>
-
-      <ul>
-        <li><strong>Official Website:</strong> <a href="https://resalt.org">https://resalt.org</a></li>
-        <li><strong>Join the latest iOS build on TestFlight (<code>v1.0.4</code>):</strong> <a href="https://testflight.apple.com/join/tUGA3vHZ">https://testflight.apple.com/join/tUGA3vHZ</a></li>
-        <li><strong>Apple App Store (stable baseline):</strong> <a href="https://apps.apple.com/app/id6779286438">https://apps.apple.com/app/id6779286438</a></li>
-        <li><strong>Android (<code>v1.0.4</code>, Google Play Closed Testing):</strong> Request access at <code>founder@resalt.org</code></li>
-      </ul>
-
-      <hr>
-
-      <h3>About RESALT Studio</h3>
-
-      <p><a href="https://studio.resalt.org">RESALT Studio</a> is an independent systems engineering studio working at the intersection of business operations, software architecture, and applied AI. Developing and operating products for our own live businesses has shaped how we approach client systems — understanding the operational cost of unnecessary complexity and designing architectures that evolve cleanly over time.</p>
-
-      <p>In addition to our own products, we take on selected custom ERP, applied AI, and secure communications projects and international technology partnerships.</p>
-
-      <div class="author-card">
-        <strong>Bulat Sennikov</strong><br>
-        Entrepreneur · Software Architect · Founder of RESALT Studio<br>
-        RESALT: <strong><code>@sennikovb</code></strong> · Email: <code>founder@resalt.org</code><br>
-        <a href="https://studio.resalt.org">RESALT Studio</a> · <a href="https://erp.resalt.org">BUANA ERP</a> · <a href="https://resalt.org">RESALT Messenger</a>
-        <div class="syndication">
-          Also published by Bulat Sennikov on
-          <a href="https://medium.com/@bulatsennikov/from-business-automation-to-building-a-privacy-first-messenger-5240b80d68af" rel="me">Medium</a>,
-          <a href="https://sennikovb.substack.com/p/from-business-automation-to-building" rel="me">Substack</a>,
-          <a href="https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2" rel="me">DEV Community</a>,
-          <a href="https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger" rel="me">Hashnode</a>, and
-          <a href="https://sennikovb.bearblog.dev/from-business-automation-to-building-a-privacy-first-messenger/" rel="me">Bear Blog</a>.
+        <div class="studio-about-block">
+          <h3>About RESALT Studio</h3>
+          <p><a href="https://studio.resalt.org">RESALT Studio</a> designs custom operational ERP platforms (built on our battle-tested <a href="https://erp.resalt.org">BUANA ERP</a> core covering multi-currency accounting, landed COGS allocation, and warehouse/order state machines) alongside private enterprise communication infrastructure (<a href="https://resalt.org/enterprise">RESALT Enterprise</a>).</p>
+          <p>To discuss custom ERP architecture or private on-premise communications, reach out directly at <code>founder@resalt.org</code>.</p>
+          <div class="author-card">
+            <strong>Bulat Sennikov</strong><br>
+            Entrepreneur · Software Architect · Founder of RESALT Studio<br>
+            RESALT: <strong><code>@sennikovb</code></strong> &middot; Email: <code>founder@resalt.org</code><br>
+            <a href="https://studio.resalt.org">RESALT Studio</a> &middot; <a href="https://erp.resalt.org">BUANA ERP</a> &middot; <a href="https://resalt.org">RESALT Messenger</a>
+            <div class="syndication" dir="ltr">
+              English edition also available on <a href="https://medium.com/@bulatsennikov/from-business-automation-to-building-a-privacy-first-messenger-5240b80d68af" rel="me">Medium</a>, <a href="https://sennikovb.substack.com/p/from-business-automation-to-building" rel="me">Substack</a>, <a href="https://dev.to/sennikovb/from-business-automation-to-building-a-privacy-first-messenger-4ih2" rel="me">DEV Community</a>, <a href="https://sennikovb.hashnode.dev/from-business-automation-to-building-a-privacy-first-messenger" rel="me">Hashnode</a>, <a href="https://sennikovb.bearblog.dev/from-business-automation-to-building-a-privacy-first-messenger/" rel="me">Bear Blog</a>.
+            </div>
+          </div>
         </div>
       </div>
     </article>
   </main>
+
+  <!-- Studio CTA Card -->
+  <section class="studio-cta-wrap">
+    <h2>Ready to reach<br>the next level?</h2>
+    <p>Let’s discuss your architecture and engineer a solution tailored specifically to your business.</p>
+    <button type="button" class="cta-btn js-open-contact-modal">Discuss Project</button>
+  </section>
+
+  <!-- Studio Contact Modal -->
+  <div class="contact-modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="contact-modal">
+      <button type="button" class="contact-close" id="contactModalClose" aria-label="Close">&times;</button>
+      <div class="contact-title" id="contactModalTitle">Contact Us</div>
+      <div class="contact-desc">Choose a convenient channel. We reply promptly and are ready to discuss new systems.</div>
+      <div class="contact-links">
+        <button type="button" class="contact-link rs js-resalt-chat-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Chat in RESALT_ (E2EE)
+        </button>
+        <a href="https://clutch.co/profile/resalt-studio" target="_blank" rel="noopener noreferrer" class="contact-link em">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          Verified Profile on Clutch
+        </a>
+        <a href="mailto:info@resalt.org" class="contact-link em">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Send an Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://studio.resalt.org/assets/vendor/gsap.min.js?v=3.12.5"></script>
+  <script>
+    (function() {
+      // Language dropdown
+      var lt = document.getElementById('lang-toggle');
+      var ltBtn = lt ? lt.querySelector('.studio-lang-btn') : null;
+      function closeLang() {
+        if (!lt || !ltBtn) return;
+        lt.classList.remove('open');
+        ltBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (lt && ltBtn) {
+        ltBtn.addEventListener('click', function(ev) {
+          ev.stopPropagation();
+          var open = lt.classList.toggle('open');
+          ltBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function(ev) {
+          if (!lt.contains(ev.target)) closeLang();
+        });
+      }
+
+      // Studio GSAP Navigation Drawer (with reduced-motion / no-GSAP fallback)
+      var navOpen = false;
+      var hambEl = document.getElementById('hamb');
+      var hambIcon = document.getElementById('hamb-icon');
+      var appNav = document.getElementById('app-nav');
+      var backdrop = document.getElementById('nav-backdrop');
+      var navBg1 = document.getElementById('nav-bg1');
+      var navBg2 = document.getElementById('nav-bg2');
+      var navWrap = document.getElementById('nav-wrap');
+      var navFooter = document.getElementById('nav-footer');
+      var navLinks = document.querySelectorAll('#nav-wrap ul li a .font-reg');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function openNav() {
+        navOpen = true;
+        hambEl.classList.add('is-open');
+        hambEl.setAttribute('aria-expanded', 'true');
+        hambIcon.classList.add('open');
+        appNav.style.pointerEvents = 'all';
+        if (backdrop) backdrop.classList.add('open');
+        if (window.gsap && !reducedMotion) {
+          gsap.killTweensOf([navBg1, navBg2, navWrap, navFooter, navLinks]);
+          gsap.to(navBg1, { y: '0%', duration: 0.72, ease: 'power3.inOut' });
+          gsap.to(navBg2, { y: '0%', duration: 0.72, delay: 0.08, ease: 'power3.inOut' });
+          gsap.to(navWrap, { opacity: 1, duration: 0.28, delay: 0.38 });
+          gsap.to(navFooter, { opacity: 1, duration: 0.4, delay: 0.52 });
+          gsap.fromTo('#nav-wrap .line-decor.top', { scaleY: 0 }, { scaleY: 1, duration: 0.65, delay: 0.38, ease: 'expo.inOut', transformOrigin: '0 100%' });
+          gsap.fromTo('#nav-wrap .line-decor.bot', { scaleY: 0 }, { scaleY: 1, duration: 0.65, delay: 0.46, ease: 'expo.inOut', transformOrigin: '0 0' });
+          navLinks.forEach(function(el, i) {
+            gsap.to(el, { y: '0%', duration: 0.75, delay: 0.36 + i * 0.055, ease: 'power3.out', force3D: true });
+          });
+        } else {
+          navBg1.style.transform = 'translateY(0%)';
+          navBg2.style.transform = 'translateY(0%)';
+          navWrap.style.opacity = '1';
+          navFooter.style.opacity = '1';
+          navLinks.forEach(function(el) { el.style.transform = 'translateY(0%)'; });
+        }
+      }
+
+      function closeNav() {
+        if (!navOpen) return;
+        navOpen = false;
+        hambEl.classList.remove('is-open');
+        hambEl.setAttribute('aria-expanded', 'false');
+        hambIcon.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+        if (window.gsap && !reducedMotion) {
+          gsap.killTweensOf([navBg1, navBg2, navWrap, navFooter, navLinks]);
+          navLinks.forEach(function(el, i) {
+            gsap.to(el, { y: '-100%', duration: 0.42, delay: i * 0.025, ease: 'power2.in', force3D: true });
+          });
+          gsap.to(navWrap, { opacity: 0, duration: 0.25 });
+          gsap.to(navFooter, { opacity: 0, duration: 0.25 });
+          gsap.to(navBg2, { y: '-100%', duration: 0.65, ease: 'power3.inOut' });
+          gsap.to(navBg1, {
+            y: '-100%',
+            duration: 0.65,
+            delay: 0.08,
+            ease: 'power3.inOut',
+            onComplete: function() {
+              gsap.set(navBg1, { y: '100%' });
+              gsap.set(navBg2, { y: '100%' });
+              gsap.set(navLinks, { y: '100%' });
+              appNav.style.pointerEvents = 'none';
+            }
+          });
+        } else {
+          navBg1.style.transform = 'translateY(100%)';
+          navBg2.style.transform = 'translateY(100%)';
+          navWrap.style.opacity = '0';
+          navFooter.style.opacity = '0';
+          navLinks.forEach(function(el) { el.style.transform = 'translateY(100%)'; });
+          appNav.style.pointerEvents = 'none';
+        }
+      }
+
+      if (hambEl) {
+        hambEl.addEventListener('click', function() {
+          if (navOpen) closeNav(); else openNav();
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', closeNav);
+      }
+
+      // Contact Modal
+      var modal = document.getElementById('contactModal');
+      var modalClose = document.getElementById('contactModalClose');
+      function openContactModal() {
+        if (navOpen) closeNav();
+        if (modal) modal.classList.add('active');
+      }
+      function closeContactModal() {
+        if (modal) modal.classList.remove('active');
+      }
+      document.querySelectorAll('.js-open-contact-modal').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          openContactModal();
+        });
+      });
+      if (modalClose) modalClose.addEventListener('click', closeContactModal);
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeContactModal();
+        });
+      }
+
+      // Resalt E2EE Chat Widget trigger
+      document.querySelectorAll('.js-resalt-chat-link').forEach(function(el) {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          closeContactModal();
+          if (navOpen) closeNav();
+          setTimeout(function() {
+            if (window.ResaltWidget) window.ResaltWidget.open();
+          }, 220);
+        });
+      });
+
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape') {
+          closeLang();
+          closeContactModal();
+          if (navOpen) closeNav();
+        }
+      });
+    })();
+  </script>
+  <script
+    src="https://studio.resalt.org/connect/widget.js"
+    data-org="studio"
+    data-pubkey="aJPlgWLTdxC6q9IRvdNk58EF6L1XytbatIWrKv5qfSY="
+    data-theme="studio"
+    data-lang="en"
+    data-title="RESALT STUDIO"
+    data-show-contact="true"
+    async
+  ></script>
 </body>
 </html>
